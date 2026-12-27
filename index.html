@@ -4,11 +4,32 @@
 *{box-sizing:border-box}body{background:#08151d;color:#eff8fc;font:17px/1.6 system-ui,sans-serif;margin:auto;max-width:920px;padding:4vw 5vw 50px}
 nav,form{display:flex;align-items:center;gap:15px;flex-wrap:wrap}nav{justify-content:space-between}a,output{color:#62efce}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;line-height:1.1;margin:52px 0 12px}p{color:#bdd0db;max-width:70ch}
 section{border:1px solid #345061;background:#0d222e;border-radius:16px;padding:clamp(16px,3vw,36px);margin-top:32px}button,select{background:#142e3c;color:white;font:inherit;border:1px solid #688399;padding:7px 14px;border-radius:6px;cursor:pointer}#step{background:#62efce;color:#061c20}select:disabled{opacity:.5}input{display:block;accent-color:#62efce;width:100%}svg{width:100%;margin:24px 0 8px;display:block}text{font:22px monospace;fill:#deebf2}#result{font-weight:600;display:block}footer{border-top:1px solid #345061;margin-top:32px;padding-top:18px;color:#a4bac6;font-size:14px}
-</style></head><body><nav><a href="https://hrr-lab.github.io/">← Hasan Rayhan Rabbe</a><a href="https://github.com/HRR-Lab/taillight-fsm">Source and tests ↗</a></nav>
-<h1>Sequential tail lights</h1><p>Set a request and advance the clock. The controller samples new requests only while idle.</p><section><form onsubmit="return false"><label>Request <select id="request"><option value="2">Left</option><option value="1">Right</option><option value="3">Both</option><option value="0">Neither</option></select></label><button type="button" id="step">Next clock edge</button><button type="button" id="reset">Reset</button></form>
+
+:root{color-scheme:dark;--accent:#58eadc;background:#080e16}
+body{background:transparent;color:#f2f7ff;font:17px/1.6 system-ui,sans-serif;max-width:990px;padding:0 clamp(16px,5vw,56px) 60px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.top,.bottom,.tools{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.top{padding:22px 0;border-bottom:1px solid #273444;font-size:15px}.top a:first-child{color:#edf7ff;font-weight:700}
+.eyebrow{color:var(--accent);font:14px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;margin:36px 0 8px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:0 0 16px;letter-spacing:-.05em}
+p{color:#b6c7d9;max-width:72ch}h2{font-size:23px;margin:30px 0 0}
+section{background:#0d1621;margin:26px 0;border:1px solid #293747;border-radius:18px;padding:clamp(16px,3vw,32px)}
+form{gap:16px}form label{flex:auto}select,button{min-height:44px;color:#dcf3fa;background:#142332;border:1px solid #445568;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}input[type=range]{accent-color:var(--accent);min-height:32px;max-width:100%}
+:focus-visible{outline:3px solid #fdd28d;outline-offset:4px}
+svg{display:block;max-width:100%;margin:24px 0 14px}
+#result{display:block;color:#d9f9f4;background:#11272e;border-left:3px solid var(--accent);border-radius:4px;padding:12px 16px;margin:16px 0 4px;font-weight:500;font-variant-numeric:tabular-nums}
+.tools{margin-top:20px}.tools a{display:inline-flex;min-height:44px;align-items:center;border:1px solid #425666;padding:6px 14px;border-radius:8px;font-size:15px}
+.bottom{padding:22px 0;margin-top:30px;border-top:1px solid #273444;font-size:16px}
+footer{padding:0;margin:0;font-size:14px;color:#a7b9ca;border:0}
+@media(max-width:560px){body{font-size:16px}.top{font-size:14px}.tools{gap:6px}.tools a{font-size:14px}svg text{font-size:26px}form label{min-width:70px}#result{font-size:15px;padding:10px}.bottom{align-items:start;flex-direction:column}}
+</style></head><body>
+<header class="top"><a href="https://hrr-lab.github.io/#work">← HRR / Portfolio</a><a href="https://github.com/HRR-Lab/taillight-fsm">Source and tests ↗</a></header>
+<div class="eyebrow">Lab 02 / Digital design</div><h1>Sequential tail lights</h1><p>Set a request and advance the clock. The controller samples new requests only while idle.</p><section><form onsubmit="return false"><label>Request <select id="request"><option value="2">Left</option><option value="1">Right</option><option value="3">Both</option><option value="0">Neither</option></select></label><button type="button" id="step">Next clock edge</button><button type="button" id="reset">Reset</button></form>
 <svg viewBox="0 0 750 252" role="img" aria-label="Sequential tail lights simulation" id="graph"></svg>
-<output id="result" aria-live="polite"></output></section><h2>Model assumptions</h2><p>Each state directly encodes the six lamps. Both requests at idle select left. An active sequence finishes even when the input changes. Reset clears all lamps immediately.</p>
-<footer>HRR Lab · Educational reconstruction · United International University coursework</footer>
+<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="taillight-fsm.csv">Download CSV ↓</a></div></section><h2>Model assumptions</h2><p>The diagram shows the last nine states. The CSV includes every clock edge since reset. Each state directly encodes the six lamps. Both requests at idle select left. An active sequence finishes even when the input changes. Reset clears all lamps immediately.</p>
+<nav class="bottom" aria-label="Browse simulations"><a href="https://hrr-lab.github.io/emg.html">← EMG filter</a><a href="https://hrr-lab.github.io/cmos-gate-lab.html">CMOS gates →</a></nav>
+<footer>Hasan Rayhan Rabbe · Educational simulation</footer>
 <script src="model.js"></script>
 <script>
 const $ = id=>document.getElementById(id);
@@ -16,21 +37,25 @@ const graph=$('graph'), result=$('result');
 const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="5"/>';
 const text=(x,y,label)=>'<text x="'+x+'" y="'+y+'">'+label+'</text>';
 let state = 0;
-let history = [0];
+let trace = [0];
 function draw(){
   const bits = patterns[state];
   graph.innerHTML = [...bits].map((b,i)=>rect(30+112*i+(i>2?35:0),48,96,90,b==='1'?'#ff665d':'#263844')).join('')
     + text(30,30,'LEFT') + text(401,30,'RIGHT')
-    + text(30,180,'Recent states') + text(30,224,history.map(i=>'ABCDEFG'[i]).join(' → '));
+    + text(30,180,'Recent states') + text(30,224,trace.slice(-9).map(i=>'ABCDEFG'[i]).join(' → '));
   result.textContent = 'State '+'ABCDEFG'[state]+'  /  '+bits;
+  const rows = [['edge','state','left_1','left_2','left_3','right_1','right_2','right_3'],...trace.map((s,k)=>[k,'ABCDEFG'[s],...patterns[s]])];
+  const data = rows.map(row => row.join(',')).join('\r\n');
+  document.querySelector('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+
 }
 $('step').onclick = () => {
   const r = Number($('request').value);
   state = next(state,r&2,r&1);
-  history = [...history.slice(-8),state];
+  trace.push(state);
   draw();
 };
-function reset(){state=0; history=[0]; $('request').value='2'; draw()}
+function reset(){state=0; trace=[0]; $('request').value='2'; draw()}
 document.querySelector('form').oninput=draw;
 $('reset').onclick=reset;
 reset();
