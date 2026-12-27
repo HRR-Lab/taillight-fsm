@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sequential tail lights | HRR Lab</title><style>
+*{box-sizing:border-box}body{background:#08151d;color:#eff8fc;font:17px/1.6 system-ui,sans-serif;margin:auto;max-width:920px;padding:4vw 5vw 50px}
+nav,form{display:flex;align-items:center;gap:15px;flex-wrap:wrap}nav{justify-content:space-between}a,output{color:#62efce}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;line-height:1.1;margin:52px 0 12px}p{color:#bdd0db;max-width:70ch}
+section{border:1px solid #345061;background:#0d222e;border-radius:16px;padding:clamp(16px,3vw,36px);margin-top:32px}button,select{background:#142e3c;color:white;font:inherit;border:1px solid #688399;padding:7px 14px;border-radius:6px;cursor:pointer}#step{background:#62efce;color:#061c20}select:disabled{opacity:.5}input{display:block;accent-color:#62efce;width:100%}svg{width:100%;margin:24px 0 8px;display:block}text{font:22px monospace;fill:#deebf2}#result{font-weight:600;display:block}footer{border-top:1px solid #345061;margin-top:32px;padding-top:18px;color:#a4bac6;font-size:14px}
+</style></head><body><nav><a href="https://hrr-lab.github.io/">← Hasan Rayhan Rabbe</a><a href="https://github.com/HRR-Lab/taillight-fsm">Source and tests ↗</a></nav>
+<h1>Sequential tail lights</h1><p>Set a request and advance the clock. The controller samples new requests only while idle.</p><section><form onsubmit="return false"><label>Request <select id="request"><option value="2">Left</option><option value="1">Right</option><option value="3">Both</option><option value="0">Neither</option></select></label><button type="button" id="step">Next clock edge</button><button type="button" id="reset">Reset</button></form>
+<svg viewBox="0 0 750 252" role="img" aria-label="Sequential tail lights simulation" id="graph"></svg>
+<output id="result" aria-live="polite"></output></section><h2>Model assumptions</h2><p>Each state directly encodes the six lamps. Both requests at idle select left. An active sequence finishes even when the input changes. Reset clears all lamps immediately.</p>
+<footer>HRR Lab · Educational reconstruction · United International University coursework</footer>
+<script src="model.js"></script>
+<script>
+const $ = id=>document.getElementById(id);
+const graph=$('graph'), result=$('result');
+const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="5"/>';
+const text=(x,y,label)=>'<text x="'+x+'" y="'+y+'">'+label+'</text>';
+let state = 0;
+let history = [0];
+function draw(){
+  const bits = patterns[state];
+  graph.innerHTML = [...bits].map((b,i)=>rect(30+112*i+(i>2?35:0),48,96,90,b==='1'?'#ff665d':'#263844')).join('')
+    + text(30,30,'LEFT') + text(401,30,'RIGHT')
+    + text(30,180,'Recent states') + text(30,224,history.map(i=>'ABCDEFG'[i]).join(' → '));
+  result.textContent = 'State '+'ABCDEFG'[state]+'  /  '+bits;
+}
+$('step').onclick = () => {
+  const r = Number($('request').value);
+  state = next(state,r&2,r&1);
+  history = [...history.slice(-8),state];
+  draw();
+};
+function reset(){state=0; history=[0]; $('request').value='2'; draw()}
+document.querySelector('form').oninput=draw;
+$('reset').onclick=reset;
+reset();
+</script></body></html>
