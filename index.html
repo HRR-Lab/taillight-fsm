@@ -23,11 +23,14 @@ svg{display:block;max-width:100%;margin:24px 0 14px}
 .bottom{padding:22px 0;margin-top:30px;border-top:1px solid #273444;font-size:16px}
 footer{padding:0;margin:0;font-size:14px;color:#a7b9ca;border:0}
 @media(max-width:560px){body{font-size:16px}.top{font-size:14px}.tools{gap:6px}.tools a{font-size:14px}svg text{font-size:26px}form label{min-width:70px}#result{font-size:15px;padding:10px}.bottom{align-items:start;flex-direction:column}}
+
+details{margin-top:16px;color:#b6c7d9;font-size:15px}summary{cursor:pointer;padding:8px 0}
+textarea{margin-top:8px;border:1px solid #365069;display:block;width:100%;border-radius:8px;background:#08121d;color:#e8f1f9;font:14px/1.6 monospace;padding:12px;resize:vertical}
 </style></head><body>
 <header class="top"><a href="https://hrr-lab.github.io/#work">← HRR / Portfolio</a><a href="https://github.com/HRR-Lab/taillight-fsm">Source and tests ↗</a></header>
 <div class="eyebrow">Lab 02 / Digital design</div><h1>Sequential tail lights</h1><p>Set a request and advance the clock. The controller samples new requests only while idle.</p><section><form onsubmit="return false"><label>Request <select id="request"><option value="2">Left</option><option value="1">Right</option><option value="3">Both</option><option value="0">Neither</option></select></label><button type="button" id="step">Next clock edge</button><button type="button" id="reset">Reset</button></form>
 <svg viewBox="0 0 750 252" role="img" aria-label="Sequential tail lights simulation" id="graph"></svg>
-<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="taillight-fsm.csv">Download CSV ↓</a></div></section><h2>Model assumptions</h2><p>The diagram shows the last nine states. The CSV includes every clock edge since reset. Each state directly encodes the six lamps. Both requests at idle select left. An active sequence finishes even when the input changes. Reset clears all lamps immediately.</p>
+<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="taillight-fsm.csv">Download CSV ↓</a></div><details><summary>View or copy CSV data</summary><textarea id="rawData" rows="6" aria-label="CSV results" readonly spellcheck="false"></textarea></details></section><h2>Model assumptions</h2><p>The diagram shows the last nine states. The CSV includes every clock edge since reset. Each state directly encodes the six lamps. Both requests at idle select left. An active sequence finishes even when the input changes. Reset clears all lamps immediately.</p>
 <nav class="bottom" aria-label="Browse simulations"><a href="https://hrr-lab.github.io/emg.html">← EMG filter</a><a href="https://hrr-lab.github.io/cmos-gate-lab.html">CMOS gates →</a></nav>
 <footer>Hasan Rayhan Rabbe · Educational simulation</footer>
 <script src="model.js"></script>
@@ -46,7 +49,16 @@ function draw(){
   result.textContent = 'State '+'ABCDEFG'[state]+'  /  '+bits;
   const rows = [['edge','state','left_1','left_2','left_3','right_1','right_2','right_3'],...trace.map((s,k)=>[k,'ABCDEFG'[s],...patterns[s]])];
   const data = rows.map(row => row.join(',')).join('\r\n');
-  document.querySelector('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+  const raw = document.querySelector('#rawData');
+  raw.value = data;
+  raw.onfocus = () => raw.select();
+  const link = document.querySelector('#export');
+  if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+    if (link.href && link.href.startsWith('blob:')) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([data], {type:'text/csv;charset=utf-8'}));
+  } else {
+    link.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+  }
 
 }
 $('step').onclick = () => {
